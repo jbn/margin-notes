@@ -14,6 +14,9 @@ dependencies = [
     "linkify-it-py>=2.0",
     "markdown-it-py>=3.0",
     "mdit-py-plugins>=0.4",
+    # opentelemetry-api 1.46 made get_logger() keyword-only; FastAPI's built-in telemetry
+    # still calls it positionally and every request 500s. Drop once FastAPI catches up.
+    "opentelemetry-api<1.46",
     "pygments>=2.14",
     "uvicorn>=0.29",
 ]
